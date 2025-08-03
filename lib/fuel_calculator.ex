@@ -84,7 +84,7 @@ defmodule FuelCalculator do
 
     if base_fuel <= 0,
       do: 0,
-      else: base_fuel + additional_fuel_loop(base_fuel, gravity, :launch, 0)
+      else: additional_fuel_loop(base_fuel, gravity, :launch, 0)
   end
 
   @doc """
@@ -95,7 +95,7 @@ defmodule FuelCalculator do
 
     if base_fuel <= 0,
       do: 0,
-      else: base_fuel + additional_fuel_loop(base_fuel, gravity, :land, 0)
+      else: additional_fuel_loop(base_fuel, gravity, :land, 0)
   end
 
   defp additional_fuel_loop(need, _g, _action, acc) when need <= 0, do: acc
