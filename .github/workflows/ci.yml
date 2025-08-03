@@ -1,0 +1,20 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: erlef/setup-elixir@v1
+        with:
+          elixir-version: '1.14'
+          otp-version: '25'
+
+      - run: mix deps.get
+      - run: mix deps.compile
+      - run: mix test
+      - run: mix credo --strict
