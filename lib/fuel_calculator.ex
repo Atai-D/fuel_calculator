@@ -46,10 +46,7 @@ defmodule FuelCalculator do
     end
   end
 
-  @doc """
-  Recursive helper that walks the route and
-  returns {:ok, final_mass} or {:error, reason}.
-  """
+  @doc false
   defp accumulate_mass(current_mass, []) do
     {:ok, current_mass}
   end
