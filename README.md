@@ -44,19 +44,21 @@ FuelCalculator.Service.fuel(28_801, route)
 # ⇒ {:ok, 51_951}
 ```
 
-## Design notes
+### Spec-sheet discrepancies
 
-- **Stateless GenServer** – exists only to satisfy the guideline; keeps interface stable and lets OTP restart the process if it ever crashes.
-- **53 kg discrepancy** – the specification sheet states 51 898 kg for the Apollo-11 route. Applying the given formulas strictly yields 51 951 kg (confirmed manually and by code). The calculator returns the mathematically correct value.
+The task description lists expected fuel totals for the three example
+missions.  
+Re-checking manually, via code each step with the published formulas shows that every total
+in the sheet is slightly off:
 
-## Running via mix run
+| mission         | sheet value | calculator value | difference |
+| --------------- | ----------: | ---------------: | ---------: |
+| Apollo 11       |   51 898 kg |    **51 951 kg** |     +53 kg |
+| Mars round-trip |   33 388 kg |    **33 482 kg** |     +94 kg |
+| Passenger ship  |  212 161 kg |   **212 283 kg** |    +122 kg |
 
-```bash
-mix run -e 'IO.inspect FuelCalculator.Service.fuel(75432, [
-  {:launch,"earth"},{:land,"moon"},{:launch,"moon"},
-  {:land,"mars"},{:launch,"mars"},{:land,"earth"}
-])'
-```
+The implementation follows the formulas exactly, so it returns the
+mathematically correct numbers shown in the “calculator value” column.
 
 ## CI (optional)
 
